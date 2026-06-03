@@ -1,0 +1,44 @@
+[
+    {
+        "name": "wl_title",
+        "comment": "data about whitelist titles",
+        "columns": [
+            {
+                "name": "wl_id",
+                "type": "integer",
+                "options": {
+                    "unsigned": true,
+                    "notnull": true,
+                    "autoincrement": true
+                }
+            },
+            {
+                "name": "wl_title_id",
+                "type": "binary",
+                "options": {
+                    "length": 255,
+                    "notnull": true
+                }
+            }
+        ],
+        "indexes": [
+            {
+                "name": "wl_id",
+                "columns": [
+                    "wl_id"
+                ],
+                "unique": true
+            },
+            {
+                "name": "wl_title_id",
+                "columns": [
+                    "wl_title_id"
+                ],
+                "unique": true
+            }
+        ],
+        "pk": [
+            "wl_id"
+        ]
+    }
+]

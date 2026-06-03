@@ -1,0 +1,85 @@
+{
+	"manifest_version": 2,
+	"name": "WhiteList",
+	"version": "2.0",
+	"url": "https://www.mediawiki.org/wiki/Extension:WhiteList",
+	"author": "[https://www.hamichlol.org.il/משתמש:מקוה מקוה]",
+	"descriptionmsg": "whitelist-desc",
+	"license-name": "GPL-3.0-or-later",
+	"type": "other",
+	"requires": {
+		"MediaWiki": ">= 1.45.0"
+	},
+	"MessagesDirs": {
+		"WhiteList": [
+			"i18n"
+		]
+	},
+	"AutoloadNamespaces": {
+		"MediaWiki\\Extension\\WhiteList\\": "includes/"
+	},
+	"GroupPermissions": {
+		"sysop": {
+			"whitelist-manage": true
+		}
+	},
+	"AvailableRights": [
+		"whitelist-manage"
+	],
+	"Hooks": {
+		"GetUserPermissionsErrors": "main",
+		"PageMoveComplete": "main",
+		"PageDeleteComplete": "main",
+		"BeforeParserFetchTemplateRevisionRecord": "main",
+		"PageSaveComplete": "main",
+		"RecentChange_save": "main",
+		"LoadExtensionSchemaUpdates": "main"
+	},
+	"HookHandlers": {
+		"main": {
+			"class": "MediaWiki\\Extension\\WhiteList\\Hooks",
+			"services": [
+				"MainConfig"
+			]
+		}
+	},
+	"LogTypes": [
+		"whitelist"
+	],
+	"LogNames": {
+		"whitelist": "whitelist-log-name"
+	},
+	"LogHeaders": {
+		"whitelist": "whitelist-log-header"
+	},
+	"LogActionsHandlers": {
+		"whitelist": "LogFormatter"
+	},
+	"LogRestrictions": {},
+	"Actions": {},
+	"APIModules": {},
+	"ExtensionMessagesFiles": {},
+	"SpecialPages": {},
+	"GrantPermissionGroups": {},
+	"GrantPermissions": {},
+	"config": {
+		"WhiteListMode": {
+			"default": "full",
+			"description": "wherevre the whitelist should be applied. 'full' means all pages, 'wl' means only pages in the whitelist are shown, and all other pages are hidden. Default is 'full'."
+		},
+		"WhiteListNamespaces": {
+			"default": [],
+			"description": "an array of namespaces that are whitelisted. Only applies if WhiteListMode is set to 'wl'."
+		},
+		"WhiteListBlackNamespaces": {
+			"default": [],
+			"description": "an array of namespaces that are blacklisted. Only applies if WhiteListMode is set to 'wl'."
+		}
+	},
+	"ResourceFileModulePaths": {
+		"localBasePath": "resources",
+		"remoteExtPath": "WhiteList/resources"
+	},
+	"ResourceModules": {},
+	"DefaultUserOptions": {}
+}
